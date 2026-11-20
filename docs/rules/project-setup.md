@@ -23,14 +23,14 @@ Hasil diskusi dirangkum dan disetujui pengguna sebelum eksekusi.
 Begitu rangkuman Fase 1 disetujui, langsung kerjakan otomatis (tanpa menunggu pilihan sesi):
 
 - **Untuk app pertama:** buat tiga file fondasi di `docs/`:
-  1. `docs/PROGRESS.md` (status design system app pertama `DISETUJUI`, papan progres dimulai dari `M0 Foundation`)
-  2. `docs/design-system/<app>.md` (identitas, warna, font, radius, kepadatan, tema, perangkat, standar UX, dan daftar komponen awal)
-  3. `docs/plans/M0-foundation.md`
+  1. `docs/PROGRESS.md`: bagian "Status design system" (app pertama `DISETUJUI`), papan progres dimulai dari `M0 Foundation`, dan sisa pekerjaan. Format: `docs/rules/module-workflow.md`.
+  2. `docs/design-system/<app>.md`: identitas, warna, font, radius, kepadatan, tema, perangkat, standar UX, dan daftar komponen awal.
+  3. `docs/plans/M0-foundation.md`: plan eksekusi teknis fondasi UI (lihat "Eksekusi teknis fondasi" di bawah).
   *(Dokumen produk seperti `docs/PRD.md`, spec, dan daftar tiket fitur belum dibuat di sini; baru disusun pada Fase 2.)*
 - **Untuk app kedua dan seterusnya:**
   1. Buat `docs/design-system/<app>.md`
   2. Perbarui status app tersebut menjadi `DISETUJUI` di `docs/PROGRESS.md`
-  3. Buat file plan eksekusi teknis fondasi app tersebut di `docs/plans/`
+  3. Buat plan fondasi `docs/plans/M<n>-<app>.md` (`M<n>` = nomor modul berikutnya di papan progres, mis. `docs/plans/M4-public.md`), dan tambahkan modulnya ke papan progres.
 
 Setelah dokumen dibuat, laporkan ringkasan filenya sekaligus tawarkan pilihan sesi untuk mengeksekusi file plan teknis tersebut (lihat "Eksekusi plan" di `CLAUDE.md`).
 
@@ -42,4 +42,4 @@ Eksekusi teknis tetap menunggu pilihan sesi pengguna sebelum mengubah kode. Isi 
 - Pemasangan komponen UI awal sesuai aturan di `CLAUDE.md`, serta pembuatan komponen domain awal di `packages/ui/src/components/domain/<app>/` bila disepakati.
 - Perakitan galeri komponen di `apps/galeri` (dibuat bila belum ada; lihat `docs/rules/gallery.md`), lalu ditinjau dan disetujui pengguna dengan tema app tersebut.
 
-**Transisi ke Fase 2:** setelah plan teknis fondasi (`M0-foundation.md`) selesai, `M0 Foundation` ditutup di `docs/PROGRESS.md`, dan `apps/galeri` disetujui pengguna, proyek resmi masuk **Fase 2** (brainstorming produk, planning, spec/PRD, tiket/modul, dan implementasi sampai siap digunakan) dengan menyesuaikan skill yang dipakai serta mengacu pada seluruh dokumen Fase 1.
+**Transisi ke Fase 2:** setelah plan fondasi (`M0-foundation.md`, atau `M<n>-<app>.md` untuk app berikutnya) selesai, modulnya ditutup di `docs/PROGRESS.md`, dan `apps/galeri` disetujui pengguna dengan tema app tersebut, app itu resmi masuk **Fase 2**. Langkah awal Fase 2 ada di `docs/rules/module-workflow.md`.

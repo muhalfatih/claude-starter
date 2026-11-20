@@ -4,9 +4,20 @@ Panduan ini digunakan saat membuat atau memperbarui `docs/PROGRESS.md` dan saat 
 
 ## Transisi dari Fase 1 ke Fase 2+
 
-- Fase 2 dimulai hanya setelah `M0 Foundation` (Fase 1: design system, komponen UI awal, dan `apps/galeri`) berstatus `[x] Ditutup` dan galeri disetujui pengguna.
-- Di awal Fase 2, jalankan tahap brainstorming, planning, dan penyusunan spesifikasi/PRD/tiket proyek dengan **menyesuaikan skill yang digunakan** dan **mengacu pada dokumen Fase 1** (`docs/design-system/<app>.md` dan `apps/galeri`).
+- Fase 2 dimulai hanya setelah syarat transisi di `docs/rules/project-setup.md` terpenuhi (plan fondasi `[x] Ditutup` dan galeri disetujui).
+- Di awal Fase 2, jalankan brainstorming, planning, dan penyusunan spec/PRD/tiket dengan skill proses yang disebut di `CLAUDE.md` ("Fase proyek dan dokumen"), mengacu pada `docs/design-system/<app>.md` dan `apps/galeri`.
+- Sebelum modul pertama, putuskan bersama pengguna **test runner** dan **library validasi** (mis. Vitest dan Zod), catat di `docs/PRD.md`/spec, dan masukkan pemasangannya ke plan modul pertama.
 - Setelah daftar modul/tiket proyek disepakati, catat seluruh modul tersebut ke papan progres di `docs/PROGRESS.md`, lalu kerjakan satu per satu sampai proyek siap digunakan.
+
+## Status design system
+
+Bagian pertama `docs/PROGRESS.md`. Satu baris per app produk (bukan `apps/galeri`):
+
+```text
+APP      STATUS
+admin    DISETUJUI
+public   BELUM DISETUJUI
+```
 
 ## Papan progres
 

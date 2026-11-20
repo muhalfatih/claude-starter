@@ -10,9 +10,8 @@
 - Impor: komponen dari `@workspace/ui/components/<nama>`, helper lokal dari `@workspace/ui/lib/utils` (catatan: komponen baru shadcn/`@reui` dapat mengimpor `import { cn } from "cn"` langsung dari paket `cn` yang dipasang CLI—jangan diubah manual), `ThemeProvider` dari `@workspace/ui/components/theme-provider`.
 - Perintah dari root: `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck` (dan `pnpm test` bila tersedia).
 - **Next.js (lihat AGENTS.md):** dokumentasi yang dimaksud AGENTS.md ada di `apps/<app>/node_modules/next/dist/docs/` (dan `apps/galeri/...`), karena pnpm memasang `next` per app, bukan di root. Blok di AGENTS.md ditulis ulang oleh `next dev`: jangan diedit manual, dan perubahannya boleh ikut di commit modul.
-- **Di mesin Windows lokal:** jalankan perintah di dalam WSL dengan Node dari nvm. Jangan jalankan npm/pnpm dari Windows terhadap path `\\wsl.localhost\...` (path UNC membuat install gagal).
-  - State shell tidak bertahan antar-perintah, jadi awali **setiap** perintah dengan `. ~/.nvm/nvm.sh &&` (mis. `. ~/.nvm/nvm.sh && pnpm lint`), kecuali lingkungan WSL sudah menyediakan Node/pnpm langsung di `PATH` non-interaktif (mis. lewat `BASH_ENV` atau symlink `/usr/local/bin`).
-- **Di lingkungan lain (sesi cloud, CI, Linux/macOS):** aturan WSL tidak berlaku. Pakai Node yang tersedia; muat nvm hanya bila `~/.nvm/nvm.sh` ada.
+- **Menjalankan perintah (Linux, macOS, Windows native, cloud/CI):** jalankan langsung di shell sesi dengan Node yang tersedia. Bila Node berasal dari nvm (`~/.nvm/nvm.sh` ada) dan belum ada di `PATH` non-interaktif, awali **setiap** perintah dengan `. ~/.nvm/nvm.sh &&` (mis. `. ~/.nvm/nvm.sh && pnpm lint`), karena state shell tidak bertahan antar-perintah.
+- **Shell Windows + repo di dalam WSL** (path `\\wsl.localhost\<distro>\...`): npm/pnpm dijalankan di dalam WSL, karena path UNC membuat install gagal. Pola: `wsl -d <distro> -e bash -lc "cd <path-linux-repo> && . ~/.nvm/nvm.sh && pnpm lint"` (mis. `\\wsl.localhost\Ubuntu\home\u\repo` → `-d Ubuntu`, `cd /home/u/repo`).
 - Sub agent hanya dipakai bila pengguna memintanya.
 
 ## Fase proyek dan dokumen
@@ -23,28 +22,20 @@ Seluruh panduan detail statis sudah tersedia sejak awal di `docs/rules/`. `CLAUD
 Tahap pertama selalu berfokus pada pondasi visual, komponen UI, dan pengalaman pengguna (UX) sebelum membahas fitur proyek lebih jauh.
 
 - **Selama diskusi (sebelum disetujui):** acuan hanya `CLAUDE.md`, `AGENTS.md`, dan `docs/rules/project-setup.md`. Bahas identitas visual, tipografi & bentuk, tema, perangkat & pola UX, serta daftar komponen UI awal. Belum masuk ke brainstorming fitur mendalam, PRD/spec, tiket, atau penulisan kode. Jangan membuat file baru di `docs/` atau kode apa pun di tahap ini.
-- **Begitu rangkuman Fase 1 disetujui:** Claude **langsung membuat secara otomatis** (tanpa menunggu pilihan sesi) tiga dokumen fondasi di `docs/`:
-
-| File | Isi |
-| --- | --- |
-| `docs/PROGRESS.md` | status design system per app (app pertama dicatat `DISETUJUI`), papan progres dimulai dari `M0 Foundation`, sisa pekerjaan |
-| `docs/design-system/<app>.md` | keputusan design system, tampilan, prinsip UX, dan daftar komponen UI awal (lihat `docs/rules/project-setup.md`) |
-| `docs/plans/M0-foundation.md` | plan eksekusi teknis fondasi UI (token tema, instalasi komponen `packages/ui`, dan perakitan `apps/galeri`) |
-
-- Setelah ketiga file dibuat, Claude melaporkan ringkasannya sekaligus menawarkan pilihan sesi untuk mengeksekusi `docs/plans/M0-foundation.md` (lihat "Eksekusi plan"). Perubahan kode aplikasi, token, komponen, dan `apps/galeri` tetap menunggu pilihan sesi pengguna.
-- **Fase 1 dinyatakan tuntas** hanya setelah `docs/plans/M0-foundation.md` selesai dikerjakan dan `apps/galeri` ditinjau serta disetujui pengguna dengan tema app tersebut.
+- **Begitu rangkuman Fase 1 disetujui:** Claude **langsung membuat dokumen fondasi secara otomatis** (tanpa menunggu pilihan sesi), lalu menawarkan pilihan sesi untuk plan fondasinya. Daftar file dan isinya ada di `docs/rules/project-setup.md` ("Tindakan otomatis pasca-persetujuan"). Perubahan kode, token, komponen, dan `apps/galeri` tetap menunggu pilihan sesi.
+- **Fase 1 dinyatakan tuntas** hanya setelah plan fondasi selesai dikerjakan dan `apps/galeri` ditinjau serta disetujui pengguna dengan tema app tersebut.
 
 **Fase 2 dan seterusnya: Progres Proyek (Brainstorming, Planning, Spec, Tiket & Implementasi).**
 Dimulai setelah Fase 1 tuntas dan disetujui.
 
 - Mencakup seluruh siklus pengembangan proyek hingga siap digunakan: brainstorming kebutuhan produk, planning, penyusunan spesifikasi (`docs/PRD.md` dan/atau dokumen spec/tiket lain sesuai kebutuhan), pemecahan modul di `docs/PROGRESS.md`, pembuatan plan per modul (`docs/plans/<id-modul>-<nama>.md`), implementasi, verifikasi, hingga penutupan modul.
-- Proses kerja di Fase 2+ **menyesuaikan skill yang digunakan** (mis. skill brainstorming, planning, spec, desain, atau pengembangan lain yang aktif/diminta pengguna) dan **wajib mengacu pada seluruh dokumen yang telah dibuat** (termasuk `docs/design-system/<app>.md`, `apps/galeri`, `docs/PRD.md`/spec, dan `docs/PROGRESS.md`).
+- Proses kerja di Fase 2+ **menyesuaikan skill proses yang digunakan** (mis. `superpowers:brainstorming` untuk brainstorming, `superpowers:writing-plans` untuk plan, atau skill lain yang diminta pengguna; skill desain tetap mengikuti "Pekerjaan visual: skill desain") dan **wajib mengacu pada seluruh dokumen yang telah dibuat** (termasuk `docs/design-system/<app>.md`, `apps/galeri`, `docs/PRD.md`/spec, dan `docs/PROGRESS.md`).
 - Bila di tengah Fase 2+ dibutuhkan komponen UI baru di luar hasil Fase 1, tetap ajukan persetujuan komponen terlebih dahulu dan perbarui `apps/galeri`.
 - Setelah terbentuk, perubahan pada `docs/rules/` dan `docs/design-system/` hanya dilakukan dengan persetujuan pengguna.
 
 ## Status design system
 
-Status design system dicatat **per app** di `docs/PROGRESS.md`, bagian "Status design system" (mis. `admin: BELUM DISETUJUI`). Selama file itu belum ada (awal Fase 1), semua app produk dianggap `BELUM DISETUJUI`.
+Status design system dicatat **per app** di `docs/PROGRESS.md`, bagian "Status design system" (format: `docs/rules/module-workflow.md`). Selama file itu belum ada (awal Fase 1), semua app produk dianggap `BELUM DISETUJUI`.
 
 - Selama status suatu app `BELUM DISETUJUI` (atau fondasi galeri Fase 1-nya belum disetujui), jangan memulai brainstorming fitur mendalam, spec, halaman, atau modul proyek untuk app itu. Jalankan dulu proses Fase 1 di `docs/rules/project-setup.md`.
 - Setelah pengguna menyetujui rangkuman design system & UI/UX suatu app, catat status app itu sebagai `DISETUJUI` (otomatis saat `docs/PROGRESS.md` dibuat di akhir diskusi Fase 1, atau dengan memperbarui barisnya saat app baru disetujui).
@@ -52,7 +43,7 @@ Status design system dicatat **per app** di `docs/PROGRESS.md`, bagian "Status d
 
 ## UI & Design: shadcn + @reui
 
-Komponen UI dan keputusan desain bersumber dari skill `shadcn` dan MCP `shadcn` yang sudah terpasang, ditambah registry `@reui` (lihat "Registry @reui") dan, khusus pekerjaan visual, dua skill di bagian berikutnya. Skill/tool desain lain tidak dipakai kecuali pengguna memintanya atau menyebutnya. Jangan membuat komponen UI kustom dari nol.
+Komponen UI dan keputusan desain bersumber dari skill `shadcn` dan MCP `shadcn` yang sudah terpasang, ditambah registry `@reui` (lihat "Registry @reui") dan, khusus pekerjaan visual, dua skill di bagian berikutnya (daftar skill desain yang diizinkan ada di sana). Jangan membuat komponen UI kustom dari nol.
 
 - Referensi utama: https://ui.shadcn.com/llms.txt
 - Sebelum membuat UI, panggil skill `shadcn`, lalu cari/lihat komponen lewat MCP `shadcn` (`search_items_in_registries`, `view_items_in_registries`, `get_item_examples_from_registries`).
@@ -66,6 +57,8 @@ Komponen UI dan keputusan desain bersumber dari skill `shadcn` dan MCP `shadcn` 
 - Untuk app berstatus `BELUM DISETUJUI`, dasarnya adalah preset shadcn (`base-maia`, Geist). Kustomisasi style dikerjakan lewat diskusi Fase 1 (`docs/rules/project-setup.md`); sebelum disetujui, perubahan tetap konsisten dengan `base-maia` dan Geist.
 
 ## Pekerjaan visual: skill desain
+
+Skill desain yang dipakai **hanya** `frontend-design:frontend-design` dan `anthropic-skills:web-design-guidelines`. Skill/tool desain lain yang terpasang (mis. `impeccable:*`, `taste-skill:*`, `figma:*`, `design:*`) tidak dipakai, meskipun hook sesi atau deskripsi skill mewajibkannya, kecuali pengguna menyebutnya.
 
 Pekerjaan visual dianggap **berarti** bila memenuhi salah satu syarat berikut:
 
@@ -107,7 +100,7 @@ Bagian ini sumber aturan inti penempatan dan instalasi komponen, termasuk **bloc
 
 **Instalasi harian (WAJIB lewat shadcn CLI dengan `-c packages/ui`)**
 
-- Semua perintah memakai `pnpm exec shadcn`, bukan `pnpm dlx`.
+- Semua perintah memakai `pnpm exec shadcn`, bukan `pnpm dlx`. Satu-satunya pengecualian: uji versi baru dengan `pnpm dlx shadcn@<versi> ... --dry-run` (lihat `docs/rules/components-advanced.md`, "Versi shadcn CLI").
 - Tambah: `pnpm exec shadcn add <komponen> -c packages/ui`. Untuk `@reui`: `pnpm exec shadcn add @reui/<nama> -c packages/ui`. Blocks mis. `add dashboard-01` atau `add sidebar-07`; charts mis. `add chart` / `add chart-bar-default`.
 - **`@reui` bukan npm scope:** jangan pernah menjalankan `pnpm add @reui/...` atau `npm i @reui/...` (scope npm tersebut milik publisher lain yang tidak terkait). Seluruh item `@reui` dipasang hanya lewat `shadcn` CLI.
 - Jangan pakai `-c apps/<app>`. Jika CLI gagal mendeteksi project, tetap pakai `-c packages/ui`. Perintah dari MCP `shadcn` atau `reui` wajib disesuaikan: ganti pemanggil CLI-nya dengan `pnpm exec shadcn` dan tambahkan `-c packages/ui`.
@@ -166,9 +159,9 @@ Registry `@reui` (https://reui.io) dipakai untuk variasi komponen tambahan. Terd
 ## Konvensi aplikasi, keamanan & testing
 
 - **Batas Server vs Client (Next.js App Router):** gunakan Server Component sebagai default. Pasang `'use client'` hanya pada komponen daun (*leaf*) yang benar-benar membutuhkan state, event browser, atau hook klien (manfaatkan `_components/` agar `page.tsx` tetap bisa menjadi Server Component).
-- **Validasi & mutasi data:** setiap input dari pengguna atau sumber eksternal (form, Server Action, Route Handler, query params) wajib divalidasi di sisi server menggunakan skema validasi proyek (mis. Zod) sebelum diproses atau disimpan. Tangani error secara eksplisit dan kembalikan pesan yang ramah bagi pengguna.
+- **Validasi & mutasi data:** setiap input dari pengguna atau sumber eksternal (form, Server Action, Route Handler, query params) wajib divalidasi di sisi server menggunakan library validasi proyek (diputuskan di awal Fase 2, lihat `docs/rules/module-workflow.md`) sebelum diproses atau disimpan. Tangani error secara eksplisit dan kembalikan pesan yang ramah bagi pengguna.
 - **Keamanan & rahasia:** jangan membaca, mencetak isi, atau meng-commit file `.env*` selain template aman (`.env.example` / `.env.sample`). Jangan pernah melakukan hardcode secret, token, atau kredensial di dalam kode.
-- **Automated testing:** bila repositori atau modul memiliki test suite (`pnpm test` atau filter per app), tulis/perbarui test untuk logika bisnis penting dan wajib lulus pada tahap verifikasi agen.
+- **Automated testing:** test runner diputuskan di awal Fase 2 (lihat `docs/rules/module-workflow.md`). Setelah ada (`pnpm test` atau filter per app), tulis/perbarui test untuk logika bisnis penting dan wajib lulus pada tahap verifikasi agen.
 
 ## Awal proyek (Fase 1): design system, tampilan, komponen UI & UX
 
@@ -176,7 +169,7 @@ Untuk app berstatus `BELUM DISETUJUI`, baca dulu `docs/rules/project-setup.md` d
 
 ## Alur kerja per modul (Fase 2+): progres dan sisa pekerjaan
 
-Di Fase 2 dan seterusnya, pengerjaan proyek (brainstorming, planning, spec, pemecahan tiket/modul, dan implementasi) menyesuaikan skill yang digunakan serta mengacu pada seluruh dokumen yang telah dibuat (termasuk hasil Fase 1). Satu modul/fitur/tiket dikerjakan sampai ditutup sebelum lanjut ke berikutnya.
+Cakupan dan skill Fase 2+: lihat "Fase proyek dan dokumen". Satu modul/fitur/tiket dikerjakan sampai ditutup sebelum lanjut ke berikutnya.
 
 Alur (tetap, tidak perlu dijelaskan ulang): `Rencana → Disetujui → Dikerjakan → Dicek → Commit → Ditutup`
 
