@@ -200,6 +200,8 @@ Cakupan dan skill Fase 2+: lihat "Fase proyek dan dokumen". Satu modul/fitur/tik
 
 Alur (tetap, tidak perlu dijelaskan ulang): `Rencana → Disetujui → Dikerjakan → Dicek → Commit → Ditutup`
 
+**Branch per modul.** Setiap modul, termasuk plan fondasi (`M0-foundation`, `M<n>-<app>`), dikerjakan di branch `m<n>-<nama>` (mis. `m2-dashboard`) yang dibuat saat status `Dikerjakan`. Commit masuk ke branch itu, PR dibuat setelah `Commit`, dan `Ditutup` berarti PR di-merge dengan **squash** (judul `M<n>: <nama modul>`) lalu branch dihapus. Yang boleh langsung ke `main`: dokumen otomatis Fase 1, perubahan sangat kecil, dan bugfix/hotfix terisolasi (lihat "Pengecualian" di "Eksekusi plan"). PR, merge, dan hapus branch melewati "Gerbang selesai" di "Versioning".
+
 **Definisi "Dicek".** Status Dicek tercapai hanya bila verifikasi agen dan verifikasi browser selesai, dan hasilnya dilaporkan apa adanya (termasuk yang gagal). Jangan menandai Dicek berdasarkan asumsi.
 
 *Verifikasi agen (wajib dijalankan sebelum laporan):*
@@ -224,7 +226,7 @@ Baca `docs/rules/module-workflow.md` sebelum membuat atau memperbarui `docs/PROG
 
 Sebelum mengeksekusi plan yang menambah/mengubah/menghapus kode atau file, **JANGAN langsung mulai**.
 
-1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang dipakai (ID + penyesuaian), komponen baru yang perlu persetujuan (dengan usulan ID), dan kriteria selesai. File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
+1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang dipakai (ID + penyesuaian), komponen baru yang perlu persetujuan (dengan usulan ID), dan kriteria selesai sebagai checkbox `- [ ]` (dicentang saat sudah terverifikasi). Bagian atas plan mencatat branch dan nomor PR-nya. File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
 2. Infokan singkat (maksimal 3 baris) bahwa plan siap, berisi:
    - Cakupan: file/area yang ditambah, diubah, atau dihapus, dan path file plan.
    - Pilihan sesi, dengan satu baris rekomendasi: **1. Sesi yang sama** (konteks sudah terisi, perubahan kecil/menengah) atau **2. Sesi baru** (plan besar, atau konteks sesi ini sudah panjang). Untuk sesi baru, pengguna cukup menulis: "kerjakan `docs/plans/<file>.md`".
@@ -268,5 +270,19 @@ Setiap aksi versioning masuk ke salah satu dari tiga tingkat. Bila ragu, pakai t
 - **Apa yang dilakukan:** jelaskan aksinya dan alasannya.
 - **Dampak setelah eksekusi:** keadaan repo sesudahnya (mis. branch X maju N commit, remote ikut berubah, fast-forward mungkin/tidak, riwayat ditulis ulang atau tidak) dan apakah bisa dibatalkan, beserta caranya.
 - **Rekomendasi:** pilihan yang disarankan beserta alternatifnya. Tunggu konfirmasi pengguna.
+
+**Gerbang selesai (tambahan Tingkat 3).** Berlaku untuk: membuat PR siap review, merge (lewat PR maupun lokal), hapus branch (lokal maupun remote), dan menutup PR tanpa merge. Membuat **draft PR** cukup dengan konfirmasi Tingkat 3 biasa, dengan pemicu di bawah ditampilkan sebagai info.
+
+1. Sebelum meminta konfirmasi, cek modul terkait (`docs/PROGRESS.md`, file plan, `git status`) dan tampilkan setiap **pemicu** yang ada:
+   - item `WAJIB` di sisa pekerjaan;
+   - item `KEPUTUSAN` yang belum dijawab;
+   - status modul belum `Dicek`;
+   - perubahan belum di-commit, atau commit belum di-push, di branch itu;
+   - kriteria selesai di plan yang masih `- [ ]`.
+
+   Item `TUNDA` ikut ditampilkan sebagai info, bukan pemicu.
+2. Untuk hapus branch yang belum di-merge, tampilkan juga commit yang akan hilang (`git log main..<branch> --oneline`).
+3. **Ada pemicu:** aksi hanya dijalankan setelah pengguna menulis persis **"lanjut walau belum selesai"**. Jawaban lain, termasuk "ya", berarti batal. **Tidak ada pemicu:** konfirmasi Tingkat 3 biasa cukup.
+4. Setelah dilanjutkan dengan pemicu: tulis item pemicu di bagian "Sisa pekerjaan" pada deskripsi PR (bila ada PR), dan beri catatan `dilewati saat <aksi>, <tanggal>` pada item itu di `docs/PROGRESS.md`. Status modul setelahnya mengikuti `docs/rules/module-workflow.md` ("Gerbang antar modul").
 
 **Semua tingkat 2 dan 3:** setelah eksekusi, verifikasi hasilnya (`git status`/`git log --oneline -n 3`) dan laporkan keadaan sebenarnya, bukan asumsi.

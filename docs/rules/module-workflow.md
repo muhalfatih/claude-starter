@@ -84,5 +84,7 @@ Claude mengusulkan satu tujuan per item TUNDA (bawaan **C**):
 ## Gerbang antar modul
 
 - Modul berikutnya dimulai **hanya setelah** tidak ada lagi item `WAJIB` dan pengguna menyatakan lanjut.
+- Modul berstatus `[x] Ditutup` hanya bila PR-nya sudah di-merge (squash) dan branch-nya dihapus, tanpa pemicu "Gerbang selesai" (lihat "Versioning" di `CLAUDE.md`).
+- **Merge paksa** (dilanjutkan dengan "lanjut walau belum selesai") tidak menutup modul: status tetap `[~] Commit` dengan catatan `di-merge, belum selesai`, item `WAJIB` tetap `WAJIB` dan dikerjakan di branch perbaikan `m<n>-<nama>-fix`. Gerbang di atas tetap berlaku.
 - Item `KEPUTUSAN` yang belum dijawab saat modul ditutup turun menjadi `TUNDA` dengan catatan `"menunggu keputusan"` (tujuan **C**).
 - Saat modul penutup **"Sisa"** dibuka di akhir proyek, tampilkan seluruh item tujuan **C** dalam satu daftar dan biarkan pengguna memilih item mana saja yang ingin dikerjakan.
