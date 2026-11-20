@@ -13,7 +13,9 @@ App terpisah `apps/galeri` (Next.js), bukan route di dalam app produk. Dibuat sa
   - `reui/`: `apps/galeri/app/components/reui/<nama>/page.tsx`
   - `domain/shared/`: `apps/galeri/app/components/domain/shared/<nama>/page.tsx`
   - `domain/<app>/`: `apps/galeri/app/components/domain/<app>/<nama>/page.tsx`
-- Halaman indeks yang mengelompokkan komponen sesuai keempat kategori di atas.
+  - komponen paket app `packages/ui-<app>` (bila ada): `apps/galeri/app/components/<app>/<sumber>/<nama>/page.tsx`, dengan pemilih app dikunci ke app tersebut seperti `domain/<app>/`.
+- Halaman indeks yang mengelompokkan komponen sesuai kategori di atas, dengan sub-kelompok per `FUNGSI`. Indeks hanya menampilkan komponen yang boleh dipakai app yang sedang dipilih (ID tanpa awalan app + ID berawalan app itu).
+- ID komponen (format dan katalog: "ID komponen" di `CLAUDE.md`) tampil di indeks dan di judul setiap halaman komponen, mis. `UI-AKSI-01 · Button`. ID ditulis sebagai teks tampilan galeri saja, bukan prop atau nama di kode komponen. Halaman galeri dan baris `docs/components.md` ditambah/diubah dalam perubahan yang sama.
 - Setiap halaman menampilkan semua varian dan state yang relevan: `default`, `hover`/`focus`, `disabled`, `loading`, `error`, `kosong`.
 - Komponen overlay (`dialog`, `popover`, `select`, `tooltip`, `dropdown-menu`, `sheet`, `toast`) ditampilkan dalam keadaan terbuka atau dengan pemicu yang bisa diklik, supaya tampilannya ikut ditinjau.
 

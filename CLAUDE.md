@@ -130,18 +130,44 @@ Galeri adalah katalog semua komponen di `packages/ui`, untuk dua keperluan: peng
 
 **Selalu berlaku**
 
-- **Wajib diperbarui** setiap kali komponen di `packages/ui` ditambah, diubah variannya, atau dihapus, dalam perubahan yang sama.
+- **Semua** komponen di `packages/ui/src/components` (shadcn, `reui/`, `domain/`) wajib punya halaman di galeri dan ID di katalog. Komponen yang belum tampil di galeri belum boleh dipakai app.
+- **Wajib diperbarui** setiap kali komponen di `packages/ui` ditambah, diubah variannya, atau dihapus, dalam perubahan yang sama (galeri dan `docs/components.md`).
 - Bukan app produk: tidak punya design system sendiri, tidak masuk "Status design system", dan tidak di-deploy ke production.
 - Sebelum galeri ada, cek komponen langsung di `packages/ui/src/components`.
 
 Baca `docs/rules/gallery.md` sebelum membuat atau mengubah `apps/galeri`.
 
-## Implementasi tampilan: pakai komponen dasar dari galeri
+**ID komponen**
 
-Setiap implementasi tampilan (baik di `page.tsx` maupun di `_components/` privat route) memakai komponen dasar yang tampil di galeri (`apps/galeri`), yang semuanya berasal dari `packages/ui` (`@workspace/ui/components/...`, termasuk `reui/` dan `domain/`).
+Setiap komponen punya ID tetap untuk memudahkan pengguna mengenalinya. ID hanya dicatat di dokumen dan ditampilkan di galeri, **tidak** ditulis di kode komponen maupun kode app.
 
-- Cek galeri dan `packages/ui/src/components` dulu; pakai komponen yang sudah ada untuk elemen yang sama (mis. select, table, dialog, form field).
-- Jika komponen yang dibutuhkan belum ada di galeri/`packages/ui`, jangan memasang atau membuatnya sendiri. Ajukan dulu ke pengguna dengan **nama dan sumbernya** (mis. `select` dari shadcn, `data-grid`/`table` dari `@reui`; untuk komponen domain: nama dan fungsinya), tunggu persetujuan, baru pasang lewat CLI dan tambahkan ke galeri.
+- Format: `[<APP>-]<SUMBER>-<FUNGSI>-<nomor 2 digit>`.
+  - **Tanpa awalan app** = komponen bersama di `packages/ui`, boleh dipakai semua app: `UI-FORM-03`, `RE-DATA-01`, `SH-INFO-02`.
+  - **Dengan awalan app** (kode 3 huruf, mis. `ADM` = `admin`, `PUB` = `public`) = khusus app itu, app lain tidak boleh memakainya: `ADM-DOM-DATA-01`, `PUB-UI-AKSI-01`.
+- `SUMBER`:
+
+| Kode | Isi | Lokasi |
+| --- | --- | --- |
+| `UI` | shadcn | `packages/ui/src/components/<nama>` (bersama) atau `packages/ui-<app>/...` (app) |
+| `RE` | `@reui` | `.../components/reui/` |
+| `SH` | domain bersama | `packages/ui/src/components/domain/shared/` |
+| `DOM` | domain khusus app (selalu dengan awalan app) | `packages/ui/src/components/domain/<app>/` |
+
+- `FUNGSI` (pilih satu fungsi utama): `AKSI` (button, toggle), `FORM` (input, select, checkbox, field), `NAV` (sidebar, tabs, breadcrumb, pagination, menu), `OVERLAY` (dialog, sheet, popover, tooltip, dropdown-menu), `DATA` (table, data-grid, chart, badge, avatar), `INFO` (alert, toast, progress, skeleton, empty state), `LAYOUT` (card, separator, accordion, scroll-area). Bila ragu, sebutkan pilihan fungsinya saat mengajukan komponen.
+- Nomor urut per kombinasi awalan (semua bagian sebelum nomor), tidak pernah dipakai ulang. Komponen yang dihapus tetap tercatat dengan status `dihapus`; komponen yang dipindah (mis. `domain/<app>/` → `shared/`) mendapat ID baru dan ID lamanya dicatat `dipindah ke <ID baru>`.
+- Perubahan varian tidak mengubah ID.
+- Katalog (satu-satunya sumber ID): `docs/components.md`, satu baris per komponen: `ID | Nama | Impor | Sumber | Fungsi | Boleh dipakai | Dipakai di app | Status`. Dibuat saat perakitan galeri di plan fondasi; sebelum itu ID diusulkan di daftar komponen Fase 1.
+- **Style berbeda per app.** Token tema (warna, font, radius) cukup lewat `themes/<app>.css` dan komponennya tetap bersama. Bila app butuh style shadcn/`@reui` yang berbeda bentuk atau strukturnya, komponennya dipasang di paket terpisah `packages/ui-<app>` (lihat `docs/rules/components-advanced.md`) dan semuanya mendapat ID berawalan app.
+
+## Implementasi tampilan: hanya komponen dari galeri
+
+Setiap implementasi tampilan (baik di `page.tsx` maupun di `_components/` privat route) hanya memakai komponen yang **sudah tampil di galeri** (`apps/galeri`) dan **boleh dipakai app tersebut**: ID tanpa awalan app, atau ID berawalan kode app itu sendiri.
+
+- Cek galeri dan `docs/components.md` dulu; pakai komponen yang sudah ada untuk elemen yang sama (mis. select, table, dialog, form field).
+- **Sebutkan ID dan penyesuaiannya** setiap kali memakai komponen, di plan modul dan di laporan hasil kerja, mis.:
+  `UI-AKSI-01 button — varian outline, label "Simpan", ikon Save` · `RE-DATA-02 data-grid — kolom Nama, Email, Status; tanpa pagination`.
+  Setelah dipakai, tambahkan app tersebut di kolom "Dipakai di app" pada katalog.
+- **Komponen belum ada di galeri:** berhenti dan infokan ke pengguna dulu dengan **nama, sumber, alasan, dan usulan ID** (mis. `UI-FORM-04 select` dari shadcn, `RE-DATA-03 data-grid` dari `@reui`; untuk domain: `ADM-DOM-INFO-02 kartu-ringkasan` beserta fungsinya). Setelah disetujui, ikuti "Komponen: penempatan dan instalasi", lalu komponen baru boleh dipakai app setelah ketiganya selesai: file ada di `packages/ui/src/components`, halamannya tampil di `apps/galeri`, dan ID-nya tercatat di `docs/components.md`.
 - Jangan membuat elemen interaktif atau semantik yang padanannya ada (atau bisa diajukan) di galeri dari tag HTML mentah atau komponen kustom dari nol, mis. `<button>`, `<input>`, `<select>`, `<textarea>`, `<table>`, `<dialog>`, badge, card, tabs.
 - Tag struktural untuk layout (`div`, `section`, `main`, `header`, `nav`, `aside`, `footer`, `ul`/`li` untuk daftar sederhana) dan teks (`h1`–`h6`, `p`, `span`) boleh dipakai langsung, dengan kelas token/Tailwind.
 
@@ -179,7 +205,7 @@ Alur (tetap, tidak perlu dijelaskan ulang): `Rencana → Disetujui → Dikerjaka
 
 1. `pnpm lint`, `pnpm typecheck`, dan `pnpm build` dari root lulus (ditambah `pnpm test` bila tersedia di repo).
 2. Untuk pekerjaan visual yang berarti: skill `web-design-guidelines` sudah dijalankan, dan temuannya masuk ke sisa pekerjaan.
-3. Komponen di `packages/ui` yang ditambah, diubah, atau dihapus sudah tercermin di `apps/galeri`.
+3. Komponen di `packages/ui` yang ditambah, diubah, atau dihapus sudah tercermin di `apps/galeri` dan `docs/components.md`, dan laporan menyebut ID setiap komponen yang dipakai.
 
 *Verifikasi browser (halaman diubah + galeri):*
 
@@ -197,7 +223,7 @@ Baca `docs/rules/module-workflow.md` sebelum membuat atau memperbarui `docs/PROG
 
 Sebelum mengeksekusi plan yang menambah/mengubah/menghapus kode atau file, **JANGAN langsung mulai**.
 
-1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang perlu persetujuan, dan kriteria selesai. File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
+1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang dipakai (ID + penyesuaian), komponen baru yang perlu persetujuan (dengan usulan ID), dan kriteria selesai. File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
 2. Infokan singkat (maksimal 3 baris) bahwa plan siap, berisi:
    - Cakupan: file/area yang ditambah, diubah, atau dihapus, dan path file plan.
    - Pilihan sesi, dengan satu baris rekomendasi: **1. Sesi yang sama** (konteks sudah terisi, perubahan kecil/menengah) atau **2. Sesi baru** (plan besar, atau konteks sesi ini sudah panjang). Untuk sesi baru, pengguna cukup menulis: "kerjakan `docs/plans/<file>.md`".
