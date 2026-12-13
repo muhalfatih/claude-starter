@@ -81,6 +81,42 @@ Claude mengusulkan satu tujuan per item TUNDA (bawaan **C**):
 - **B. Pindah ke modul X:** bergantung pada komponen atau data modul X; dikerjakan bersama modul X.
 - **C. Akhir proyek:** poles yang tidak memengaruhi fungsi; dikumpulkan di modul penutup "Sisa". Jika modul tujuan B dibatalkan, item otomatis jatuh ke C.
 
+## Code review
+
+Patokannya risiko perubahan, bukan besar-kecilnya fitur. Review tidak menggantikan verifikasi agen dan verifikasi browser.
+
+### Kapan
+
+| Perubahan | Review |
+| --- | --- |
+| Teks, warna token, satu kelas, rename | Tidak perlu; cukup cek diff, `lint`, dan `typecheck` |
+| Bugfix kecil dengan penyebab jelas | Opsional |
+| Login, hak akses, pembayaran, hapus/migrasi data, validasi input, secret | Wajib, sekecil apa pun, ditambah `/security-review` |
+| Modul selesai (termasuk plan fondasi) | Wajib, sekali, setelah `Dicek` dan sebelum PR di-merge |
+| Refactor besar, atau perubahan perilaku komponen bersama di `packages/ui` | Wajib |
+
+Satu review per modul, bukan per tugas atau per commit. Bila skill eksekusi (mis. `superpowers:subagent-driven-development`) sudah menjalankan review satu branch penuh, itu terhitung.
+
+### Skill, model, dan level
+
+Reviewer utama adalah `/code-review <level> main`. Level selalu ditulis, karena bila dikosongkan dipakai level yang terakhir diketik.
+
+| Kasus | Model | Perintah |
+| --- | --- | --- |
+| Modul kecil: UI statis atau CRUD berpola sama | Sonnet 5.5 | `/code-review low main` |
+| Modul biasa | Sonnet 5.5 | `/code-review medium main` |
+| Modul besar dengan banyak logika bisnis | Sonnet 5.5 | `/code-review high main` |
+| Login, izin, pembayaran, data, migrasi | Opus 5.5 | `/code-review high main`, lalu `/security-review` |
+
+- `xhigh`, `max`, dan `ultra` hanya bila pengguna menyebutnya.
+- Skill tambahan, hanya bila pengguna memintanya: `/mattpocock-skills:code-review main` (kesesuaian dengan spec, memakai subagent) dan `/ponytail:ponytail-review` (kode berlebih; sebutkan branch-nya). `/code-review:code-review` tidak dipakai karena tumpang tindih.
+
+### Alur
+
+1. Setelah `Dicek`, sebutkan perintah dan model dari tabel di atas, lalu sarankan dijalankan di sesi baru. Model diganti pengguna lewat `/model`.
+2. Periksa setiap temuan sebelum diperbaiki, karena temuan bisa keliru. Yang valid masuk "Sisa pekerjaan" sebagai `WAJIB`, `KEPUTUSAN`, atau `TUNDA`.
+3. PR tidak di-merge sebelum review wajib dijalankan, kecuali pengguna memilih melewatinya. Catat `review dilewati, <tanggal>` di `docs/PROGRESS.md`.
+
 ## Gerbang antar modul
 
 - Modul berikutnya dimulai **hanya setelah** tidak ada lagi item `WAJIB` dan pengguna menyatakan lanjut.

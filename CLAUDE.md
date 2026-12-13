@@ -12,7 +12,7 @@
 - **Next.js (lihat AGENTS.md):** dokumentasi yang dimaksud AGENTS.md ada di `apps/<app>/node_modules/next/dist/docs/` (dan `apps/galeri/...`), karena pnpm memasang `next` per app, bukan di root. Blok di AGENTS.md ditulis ulang oleh `next dev`: jangan diedit manual, dan perubahannya boleh ikut di commit modul.
 - **Menjalankan perintah (Linux, macOS, Windows native, cloud/CI):** jalankan langsung di shell sesi dengan Node yang tersedia. Bila Node berasal dari nvm (`~/.nvm/nvm.sh` ada) dan belum ada di `PATH` non-interaktif, awali **setiap** perintah dengan `. ~/.nvm/nvm.sh &&` (mis. `. ~/.nvm/nvm.sh && pnpm lint`), karena state shell tidak bertahan antar-perintah.
 - **Shell Windows + repo di dalam WSL** (path `\\wsl.localhost\<distro>\...`): npm/pnpm dijalankan di dalam WSL, karena path UNC membuat install gagal. Pola: `wsl -d <distro> -e bash -lc "cd <path-linux-repo> && . ~/.nvm/nvm.sh && pnpm lint"` (mis. `\\wsl.localhost\Ubuntu\home\u\repo` → `-d Ubuntu`, `cd /home/u/repo`).
-- Sub agent hanya dipakai bila pengguna memintanya.
+- Sub agent hanya dipakai bila pengguna memintanya (termasuk memilih opsi **3. Subagent** saat eksekusi plan).
 
 ## Fase proyek dan dokumen
 
@@ -226,10 +226,14 @@ Baca `docs/rules/module-workflow.md` sebelum membuat atau memperbarui `docs/PROG
 
 Sebelum mengeksekusi plan yang menambah/mengubah/menghapus kode atau file, **JANGAN langsung mulai**.
 
-1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang dipakai (ID + penyesuaian), komponen baru yang perlu persetujuan (dengan usulan ID), dan kriteria selesai sebagai checkbox `- [ ]` (dicentang saat sudah terverifikasi). Bagian atas plan mencatat branch dan nomor PR-nya. File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
-2. Infokan singkat (maksimal 3 baris) bahwa plan siap, berisi:
-   - Cakupan: file/area yang ditambah, diubah, atau dihapus, dan path file plan.
-   - Pilihan sesi, dengan satu baris rekomendasi: **1. Sesi yang sama** (konteks sudah terisi, perubahan kecil/menengah) atau **2. Sesi baru** (plan besar, atau konteks sesi ini sudah panjang). Untuk sesi baru, pengguna cukup menulis: "kerjakan `docs/plans/<file>.md`".
+1. Simpan plan di `docs/plans/<id-modul>-<nama>.md` (mis. `docs/plans/M2-dashboard.md`), berisi: tujuan, path file yang ditambah/diubah/dihapus, langkah berurutan, komponen yang dipakai (ID + penyesuaian), komponen baru yang perlu persetujuan (dengan usulan ID), dan kriteria selesai sebagai checkbox `- [ ]` (dicentang saat sudah terverifikasi). Bagian atas plan mencatat branch, nomor PR-nya, dan bagian **Eksekusi** (rekomendasi mode Hemat dan Maksimal: sesi · model · effort, disusun menurut `docs/rules/eksekusi.md`). File ini adalah serah terima: sesi baru harus bisa mengerjakannya hanya dari file ini, `CLAUDE.md`, `docs/rules/`, `docs/design-system/`, `docs/PROGRESS.md`, serta dokumen spec/PRD yang relevan.
+2. Infokan singkat (maksimal 3 baris) bahwa plan siap, dengan format:
+   ```
+   Plan siap: <cakupan: file/area ditambah/diubah/dihapus> · docs/plans/<file>.md
+   Hemat: <sesi> · <model> <effort> | Maksimal: <sesi> · <model> <effort>. Rekomendasi: <Hemat/Maksimal>, <alasan singkat>
+   Pilih: 1. sesi sama · 2. sesi baru · 3. subagent per tugas (model/effort lain boleh disebut)
+   ```
+   Untuk sesi baru, pengguna menjalankan `/model` dulu, lalu cukup menulis: "kerjakan `docs/plans/<file>.md`".
 
 Tunggu pilihan pengguna sebelum mengubah apa pun. Persetujuan untuk satu plan tidak berlaku untuk plan berikutnya. Setelah modul ditutup, tandai plan sebagai selesai di bagian atas filenya.
 
@@ -245,7 +249,7 @@ Tunggu pilihan pengguna sebelum mengubah apa pun. Persetujuan untuk satu plan ti
 - **Perubahan sangat kecil dan mekanis:** maksimal 2 file, tanpa memasang/membuat/menghapus komponen di `packages/ui`.
 - **Bugfix / hotfix terisolasi:** perbaikan bug yang akar masalahnya jelas, tidak memasang/membuat/menghapus komponen di `packages/ui` atau dependensi baru, dan tidak mengubah struktur fitur/arsitektur. Boleh menyentuh lebih dari 2 file (mis. halaman, schema validasi, action, dan komponen terkait). Setelah selesai, laporkan ringkasan diff dan hasil verifikasi (`lint`, `typecheck`, `build`, dan `test` bila ada).
 
-**Batasan plan:** jangan merekomendasikan model atau effort. Tulis plan cukup rinci (path file, langkah, kriteria selesai) agar bisa dikerjakan model menengah tanpa menebak. Beri satu baris peringatan hanya bila ada bagian yang jelas berisiko dikerjakan tanpa penilaian mendalam (mis. keputusan arsitektur).
+**Batasan plan:** rekomendasi model, effort, dan sesi mengikuti `docs/rules/eksekusi.md` (baca saat menulis bagian **Eksekusi**). Tulis plan cukup rinci (path file, langkah, kriteria selesai) agar bisa dikerjakan model menengah tanpa menebak. Tandai langkah yang butuh penilaian mendalam (mis. keputusan arsitektur) dengan ⚠ beserta model minimalnya.
 
 ## Versioning (git, GitHub, dsb): jelaskan sesuai tingkat risiko
 
