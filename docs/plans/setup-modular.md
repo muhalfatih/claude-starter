@@ -1,7 +1,7 @@
 # Plan: Setup modular (aturan menyesuaikan jawaban scaffold)
 
-- **Status:** Dicek (verifikasi dokumen)
-- **Branch:** `m0-setup-modular` (dibuat saat status `Dikerjakan`)
+- **Status:** Selesai (squash ke `main` sebagai `b818857`, 2026-12-16)
+- **Branch:** `m0-setup-modular` (sudah dihapus)
 - **PR:** -
 
 ## Eksekusi
