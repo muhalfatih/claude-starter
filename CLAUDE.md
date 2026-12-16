@@ -286,7 +286,13 @@ Setiap aksi versioning masuk ke salah satu dari tiga tingkat. Bila ragu, pakai t
 
    Item `TUNDA` ikut ditampilkan sebagai info, bukan pemicu.
 2. Untuk hapus branch yang belum di-merge, tampilkan juga commit yang akan hilang (`git log main..<branch> --oneline`).
-3. **Ada pemicu:** aksi hanya dijalankan setelah pengguna menulis persis **"lanjut walau belum selesai"**. Jawaban lain, termasuk "ya", berarti batal. **Tidak ada pemicu:** konfirmasi Tingkat 3 biasa cukup.
-4. Setelah dilanjutkan dengan pemicu: tulis item pemicu di bagian "Sisa pekerjaan" pada deskripsi PR (bila ada PR), dan beri catatan `dilewati saat <aksi>, <tanggal>` pada item itu di `docs/PROGRESS.md`. Status modul setelahnya mengikuti `docs/rules/module-workflow.md` ("Gerbang antar modul").
+3. **Ada pemicu:** jangan jalankan aksi. Tampilkan daftar pemicu, lalu beri pilihan bernomor, diurutkan dari yang terbaik (paling aman) ke yang paling berisiko:
+   1. **Selesaikan dulu** (Rekomendasi): kerjakan pemicu yang bisa diselesaikan sekarang (mis. commit/push, centang kriteria yang sudah terverifikasi), lalu cek ulang gerbang.
+   2. **Draft PR**: buat/biarkan PR sebagai draft, pemicu dicatat di "Sisa pekerjaan", aksi akhir ditunda.
+   3. **Lanjut dengan catatan**: jalankan aksi sekarang, pemicu dicatat sesuai poin 4.
+   4. **Batal**: tidak melakukan apa pun.
+
+   Sesuaikan isi opsi dengan aksinya; opsi yang tidak relevan boleh dihilangkan, tetapi urutannya tetap dari yang paling aman. Aksi hanya dijalankan bila pengguna memilih opsi "lanjut dengan catatan" secara eksplisit (nomor atau namanya). Jawaban ambigu seperti "ya"/"ok" dianggap belum memilih: tanyakan ulang. Opsi yang melewati pemicu `WAJIB` atau `KEPUTUSAN` yang belum dijawab tidak boleh menjadi rekomendasi. **Tidak ada pemicu:** konfirmasi Tingkat 3 biasa cukup.
+4. Setelah pengguna memilih opsi "lanjut dengan catatan": tulis item pemicu di bagian "Sisa pekerjaan" pada deskripsi PR (bila ada PR), dan beri catatan `dilewati saat <aksi>, <tanggal>` pada item itu di `docs/PROGRESS.md`. Status modul setelahnya mengikuti `docs/rules/module-workflow.md` ("Gerbang antar modul").
 
 **Semua tingkat 2 dan 3:** setelah eksekusi, verifikasi hasilnya (`git status`/`git log --oneline -n 3`) dan laporkan keadaan sebenarnya, bukan asumsi.
