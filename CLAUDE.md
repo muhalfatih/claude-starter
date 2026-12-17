@@ -2,7 +2,7 @@
 
 ## Setup proyek
 
-Jika `docs/setup.md` belum ada, jalankan skill `/muhalfatih-project-setup` sebelum pekerjaan lain. Skill itu menanyakan kebutuhan proyek, memasang modul aturan yang relevan ke `docs/rules/`, dan membuat scaffold monorepo. Jalankan ulang bila kebutuhan berubah (mis. solo menjadi tim, menambah app, mulai memakai remote).
+Jika `docs/setup.md` belum ada, jalankan skill `/muhalfatih-project-setup` sebelum pekerjaan lain. Skill itu dipasang global dan bisa dijalankan di folder kosong: menyalin `CLAUDE.md`, `AGENTS.md`, dan `.gitignore`, menanyakan kebutuhan proyek, memasang modul aturan yang relevan ke `docs/rules/`, dan membuat scaffold monorepo. Jalankan ulang bila kebutuhan berubah (mis. solo menjadi tim, menambah app, mulai memakai remote).
 
 ## Aturan terpasang
 
@@ -14,13 +14,34 @@ Baca modul yang relevan sebelum mengerjakan bagiannya. Diisi oleh skill setup.
 
 ## Struktur & lingkungan
 
-- Monorepo **pnpm workspaces + Turborepo**: `apps/<app>` (app Next.js produk: `app/`, konfigurasi, `_components/` privat per route; `<app>` tidak termasuk `apps/galeri`), `packages/ui` (`@workspace/ui`: semua komponen *reusable* dan token tema), `apps/galeri` (katalog komponen, tidak di-deploy), `packages/eslint-config`, `packages/typescript-config`.
+- Monorepo **pnpm workspaces + Turborepo**: `apps/<app>` (app Next.js produk: `app/`, konfigurasi, `_components/` privat per route; `<app>` tidak termasuk `apps/galeri`), `packages/ui` (`@workspace/ui`: semua komponen *reusable* dan token tema), `apps/galeri` (katalog komponen, tidak di-deploy), `packages/config` (konfigurasi bersama). Paket `db`, `auth`, dan `shared` dibuat saat dibutuhkan (lihat "Penempatan kode & paket").
 - Impor: komponen dari `@workspace/ui/components/<nama>`, helper dari `@workspace/ui/lib/utils`, `ThemeProvider` dari `@workspace/ui/components/theme-provider`. Komponen baru hasil CLI dapat mengimpor `import { cn } from "cn"`: jangan diubah manual.
 - Perintah dari root: `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck` (dan `pnpm test` bila ada).
 - **Next.js (AGENTS.md):** dokumentasinya ada di `apps/<app>/node_modules/next/dist/docs/` karena pnpm memasang `next` per app. Blok AGENTS.md ditulis ulang oleh `next dev`: jangan diedit manual; perubahannya boleh ikut di commit.
 - **Node dari nvm:** bila `~/.nvm/nvm.sh` ada dan Node belum di `PATH` non-interaktif, awali **setiap** perintah dengan `. ~/.nvm/nvm.sh &&`.
 - **Shell Windows + repo di WSL** (`\\wsl.localhost\<distro>\...`): jalankan npm/pnpm di dalam WSL: `wsl -d <distro> -e bash -lc "cd <path-linux-repo> && . ~/.nvm/nvm.sh && pnpm lint"`.
 - Subagent hanya dipakai bila pengguna memintanya (termasuk opsi **3. Subagent** saat eksekusi plan).
+
+## Penempatan kode & paket
+
+| Jenis kode | Lokasi |
+| --- | --- |
+| Komponen UI, token tema | `packages/ui` (`@workspace/ui`) |
+| Skema DB, client, migrasi, query | `packages/db` (`@workspace/db`) |
+| Sesi, login, role & hak akses | `packages/auth` (`@workspace/auth`) |
+| Logika non-UI dan non-DB yang dipakai ≥2 app/paket | `packages/shared` (`@workspace/shared`) |
+| Logika yang hanya dipakai satu app | `apps/<app>/lib/` |
+| Konfigurasi eslint, typescript, postcss | `packages/config` (`@workspace/config`) |
+
+- **`config`:** ≥2 jenis konfigurasi disatukan di `packages/config` dengan subfolder per jenis (`eslint/`, `typescript/`, `postcss/`). Bila hanya satu jenis, paket diberi nama langsung (mis. `packages/tsconfig`). Token Tailwind (`globals.css`, `themes/<app>.css`) tetap di `packages/ui`.
+- **`db`:** `src/client.ts` (`import "server-only"`), `src/schema/` per domain, `migrations/`, `seed.ts`, config ORM. Dibuat saat database/ORM dipilih. Akses DB hanya dari kode server (Server Component, Server Action, Route Handler). `DATABASE_URL` hanya dari env; `.env.example` berisi nama variabel tanpa nilai rahasia. DB lokal lewat Docker: `docker-compose.yml` di root.
+- **`auth`:** `src/server.ts` (`server-only`), `src/session.ts` (`getSession`, `requireUser`, `requireRole`), `src/permissions.ts`, `src/client.ts` (subpath `./client`). Dibuat saat library auth dipilih dan ada login. Handler route auth, proteksi route (sesuai versi Next.js terpasang), dan halaman login tetap di `apps/<app>`. Cek sesi dan hak akses hanya lewat paket ini.
+- **`shared`:** dibuat saat kebutuhan pertama muncul. Tanpa komponen React, tanpa akses DB, dikelompokkan per domain (`src/<domain>/`), bukan satu folder `utils`. Kode server-only ditandai `import "server-only"`. Kode di `apps/<app>/lib/` yang dibutuhkan app kedua dipindah ke `shared` dengan persetujuan.
+- **Membuat paket baru** (`db`, `auth`, `shared`, atau lainnya) hanya dengan persetujuan pengguna, dicatat di plan modulnya.
+- **Arah dependensi:**
+  - `apps/<app>` boleh mengimpor `auth`, `db`, `ui`, `shared`; `auth` boleh mengimpor `db`.
+  - `db` tidak mengimpor `auth`. `ui` dan `shared` tidak mengimpor `auth` maupun `db`. `apps/galeri` hanya mengimpor `ui`.
+  - Server Action dan Route Handler yang mengubah data memanggil `requireUser()`/`requireRole()` dari `@workspace/auth` sebelum menyentuh `@workspace/db`.
 
 ## Fase proyek
 
@@ -51,7 +72,7 @@ Skill desain yang dipakai **hanya** `frontend-design:frontend-design` dan `anthr
 - Blok yang membawa halaman: komponennya masuk `packages/ui`, halamannya ditulis di `apps/<app>/app/...`. File data blok bisa mendarat di `packages/ui/src/app/`: cek dengan `--dry-run` dan laporkan.
 - Instalasi **hanya** lewat CLI: `pnpm exec shadcn add <komponen> -c packages/ui` (bukan `pnpm dlx`, bukan `-c apps/<app>`). Perintah dari MCP disesuaikan ke pola ini. `--dry-run` dulu untuk blok/komponen besar. Jangan membuat atau menyalin file komponen manual di luar `domain/`.
 - Kustomisasi, berurutan: (1) **token tema**; (2) **varian `cva`** di file komponen; (3) **komponen domain**. Dilarang di komponen dan halaman: warna langsung (`#hex`, `rgb()`, `oklch()`, kelas palet seperti `bg-blue-500`), nilai arbitrer (`w-[13px]`, `text-[15px]`), `style={{ ... }}` untuk ukuran/warna, dan font di luar token. Skala bawaan Tailwind (`p-4`, `gap-2`, `text-sm`) boleh. Inline style hanya untuk nilai runtime, CSS variable komponen, atau `var(--token)`.
-- Versi CLI, perintah penimpa, migrasi `cn`, dan hapus komponen: baca `.claude/skills/muhalfatih-project-setup/modules/komponen-lanjutan.md` saat dibutuhkan (tidak dipasang ke `docs/rules/`).
+- Versi CLI, perintah penimpa, migrasi `cn`, dan hapus komponen: baca `docs/rules/komponen-lanjutan.md` saat dibutuhkan.
 
 ## Galeri & implementasi tampilan
 
