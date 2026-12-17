@@ -1,6 +1,6 @@
 # Plan: Skill setup portabel + struktur paket (config, db, auth, shared)
 
-- **Status:** Belum dimulai
+- **Status:** Selesai (merge ke `main`, 2026-12-17)
 - **Branch:** `setup-portabel` (dibuat dari `main` saat eksekusi dimulai, Tingkat 2)
 - **PR:** -
 
@@ -84,11 +84,11 @@ Tidak ada komponen UI dipakai atau dipasang.
 
 ## Kriteria selesai
 
-- [ ] `templates/` berisi `CLAUDE.md`, `AGENTS.md`, `gitignore`; `diff` dengan `CLAUDE.md`, `AGENTS.md`, `.gitignore` di root kosong.
-- [ ] `grep -rn "\.claude/skills" CLAUDE.md .claude/skills/muhalfatih-project-setup` tidak menemukan rujukan path skill di dalam proyek (selain contoh perintah symlink di README).
-- [ ] `CLAUDE.md` memuat bagian "Penempatan kode & paket" dengan tabel, aturan pembuatan `config`/`db`/`auth`/`shared`, dan arah dependensi.
-- [ ] `SKILL.md` memuat Bagian 0 Bootstrap, pertanyaan stack DB/auth, `komponen-lanjutan.md` di baris "Selalu", penyesuaian scaffold `packages/config` dan `packages/db`, dan bagian Pemeliharaan.
-- [ ] `keamanan-lanjut.md` merujuk `@workspace/auth`.
-- [ ] Symlink global aktif di WSL dan Windows (atau alternatif yang disetujui), dan `/muhalfatih-project-setup` muncul di sesi Claude Code dari folder lain.
-- [ ] Uji coba folder kosong menghasilkan `.git/`, `.gitignore`, `CLAUDE.md` (aturan terpasang terisi), `AGENTS.md`, `docs/setup.md`, dan `docs/rules/` sesuai jawaban contoh termasuk `komponen-lanjutan.md`.
-- [ ] Commit di `setup-portabel`, merge ke `main`, push (setelah konfirmasi).
+- [x] `templates/` berisi `CLAUDE.md`, `AGENTS.md`, `gitignore`; `diff` dengan `CLAUDE.md`, `AGENTS.md`, `.gitignore` di root kosong.
+- [x] `grep -rn "\.claude/skills" CLAUDE.md .claude/skills/muhalfatih-project-setup` tidak menemukan rujukan path skill di dalam proyek (selain contoh perintah symlink di README).
+- [x] `CLAUDE.md` memuat bagian "Penempatan kode & paket" dengan tabel, aturan pembuatan `config`/`db`/`auth`/`shared`, dan arah dependensi.
+- [x] `SKILL.md` memuat Bagian 0 Bootstrap, pertanyaan stack DB/auth, `komponen-lanjutan.md` di baris "Selalu", penyesuaian scaffold `packages/config` dan `packages/db`, dan bagian Pemeliharaan.
+- [x] `keamanan-lanjut.md` merujuk `@workspace/auth`.
+- [x] Symlink global aktif di WSL dan Windows (file skill terbaca lewat keduanya). Kemunculan `/muhalfatih-project-setup` di sesi baru dari folder lain dicek pengguna.
+- [x] Uji coba folder kosong menghasilkan `.git/`, `.gitignore`, `CLAUDE.md` (aturan terpasang terisi), `AGENTS.md`, `docs/setup.md`, dan `docs/rules/` sesuai jawaban contoh termasuk `komponen-lanjutan.md`.
+- [x] Commit di `setup-portabel`, merge ke `main`, push (setelah konfirmasi).
