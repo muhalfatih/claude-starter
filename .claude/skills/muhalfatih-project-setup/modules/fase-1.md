@@ -29,14 +29,35 @@ Hasil diskusi dirangkum dan disetujui pengguna sebelum eksekusi.
 - Panggil `frontend-design` sebelum membuat opsi arah desain.
 - **Acuan preset:** semua opsi dan mockup memakai gaya shadcn sesuai `components.json` (`base-maia`, font Geist, ikon lucide) dan hanya memakai komponen yang ada di shadcn (atau `@reui` bila dipakai), agar bisa dirakit ulang dari galeri. Warna, radius, dan kepadatan boleh berbeda antar-opsi: itu yang dipilih, lalu diturunkan menjadi token tema.
 - **Penyimpanan:** `artifact`, `figma`, dan `wonder` dicatat berupa link; `pencil` disimpan di `docs/design/<app>.pen`. Satu file/halaman kanvas per app, opsi yang tidak dipilih ditandai, bukan dihapus.
+- **Persetujuan** opsi dan mockup di Fase 1 juga berlaku untuk versi terakhir di alat: baca ulang sebelum melanjutkan, dan rangkum perubahan manual pengguna bila ada.
 - **Status:** mockup adalah acuan visual, bukan kode. Halaman app tetap dirakit dari komponen galeri; bila berbeda dengan mockup, galeri yang berlaku dan perbedaannya disampaikan.
+
+## Mockup selama pengembangan (Fase 2+)
+
+Mockup yang disetujui adalah acuan tata letak untuk semua halaman dan dijaga tetap sesuai dengan app.
+
+- **Permintaan pengguna yang mengubah tampilan** (lewat chat maupun mockup) ditangani bertingkat. Sebutkan tingkatnya dalam satu baris sebelum mengerjakan (mis. "Ini kecil: langsung dikodekan, mockup disusulkan"); pengguna boleh mengoreksi. Bila ragu, pakai tingkat yang lebih tinggi.
+
+  | Tingkat | Contoh | Alur |
+  | --- | --- | --- |
+  | **Kecil:** elemen baru di tata letak yang ada, memakai komponen/varian yang sudah tampil di galeri; atau teks/label | tombol "Ekspor", kolom tabel, satu field form, badge status | Langsung dikodekan. Mockup disusulkan sebelum modul ditutup dan disebut di laporan |
+  | **Sedang/besar:** section/halaman baru, ubah tata letak/alur/navigasi, atau butuh komponen/varian baru | panel filter, dashboard baru, halaman detail jadi bertab | Claude memperbarui mockup dulu di alat mockup dari `docs/setup.md` dengan arah desain yang sama, minta persetujuan, baru masuk plan modul dan dikodekan |
+  | **Pengguna bilang "langsung saja"** | permintaan apa pun | Langsung dikodekan; mockup disusulkan sebelum modul ditutup. Bila tergolong sedang/besar, ingatkan sekali sebelum mulai |
+
+  Di semua tingkat, komponen/varian baru tetap butuh persetujuan dan tampil di galeri sebelum dipakai.
+- **Persetujuan mockup = versi terakhir di alat.** Saat pengguna menyetujui ("setuju"), baca ulang mockup dari alatnya lewat skill/MCP-nya, lalu eksekusi versi itu, bukan versi yang dibuat Claude sebelumnya. Bila ada perubahan manual dari pengguna, rangkum perbedaannya dalam beberapa baris sebelum mulai. Hal yang sama berlaku setiap kali mengerjakan halaman yang mockupnya mungkin diubah pengguna: baca mockup terbaru, bukan dari ingatan atau dokumen lama.
+- **Perbedaan karena alasan teknis** (data sungguhan, batas komponen, responsif, state tambahan, temuan aksesibilitas, perbedaan render alat dan browser, keputusan teknis Fase 2):
+  - Perbedaan besar (struktur halaman, alur, navigasi, menghapus/memindah section) ditanyakan **sebelum** dikerjakan.
+  - Perbedaan kecil dikerjakan, lalu dilaporkan di laporan modul beserta alasannya (mis. "tabel menjadi kartu di 375px karena kolom terpotong").
+  - Untuk setiap perbedaan, pengguna memilih: **perbarui mockup**, atau **terima sebagai catatan** di bagian "Perbedaan dari mockup" di `docs/design-system/<app>.md`.
+- Modul belum boleh ditutup selama ada perbedaan yang belum diputuskan.
 
 ## Tindakan otomatis pasca-persetujuan
 
 Begitu rangkuman disetujui, langsung buat (tanpa menunggu pilihan sesi):
 
 1. `docs/PROGRESS.md`: "Status design system" (app ini `DISETUJUI`), papan progres mulai dari `M0 Foundation`, dan sisa pekerjaan. Format: `docs/rules/alur-modul.md`.
-2. `docs/design-system/<app>.md`: identitas, warna, font, radius, kepadatan, tema, perangkat, standar UX, peta halaman, arah desain terpilih, lokasi mockup (link atau path), daftar komponen awal.
+2. `docs/design-system/<app>.md`: identitas, warna, font, radius, kepadatan, tema, perangkat, standar UX, peta halaman, arah desain terpilih, lokasi mockup (link atau path), daftar komponen awal, dan bagian kosong "Perbedaan dari mockup".
 3. `docs/plans/M0-foundation.md`: plan eksekusi fondasi (lihat di bawah).
 
 PRD, spec, dan tiket belum dibuat di sini. Setelah dokumen dibuat, laporkan ringkasannya dan tawarkan pilihan sesi untuk plan fondasi (lihat "Eksekusi plan" di `CLAUDE.md`).
