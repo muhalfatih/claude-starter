@@ -24,8 +24,8 @@ Baca modul yang relevan sebelum mengerjakan bagiannya. Diisi oleh skill setup.
 
 ## Fase proyek
 
-- **Fase 1 (design system, tampilan, komponen UI & UX)** untuk setiap app berstatus `BELUM DISETUJUI`. Sebelum tuntas, jangan memulai brainstorming fitur mendalam, spec, halaman, atau modul untuk app itu. Alur lengkap: `docs/rules/fase-1.md`.
-- **Fase 2+ (brainstorming, planning, spec, tiket, implementasi)** dimulai setelah plan fondasi selesai dan `apps/galeri` disetujui dengan tema app itu. Proses mengikuti skill proses yang dipakai, dan wajib mengacu ke `docs/setup.md`, `docs/design-system/<app>.md`, `apps/galeri`, PRD/spec, dan `docs/PROGRESS.md`. Alur modul: `docs/rules/alur-modul.md`.
+- **Fase 1 (design system, tampilan, komponen UI & UX)** untuk setiap app berstatus `BELUM DISETUJUI`, termasuk peta halaman, opsi arah desain, dan mockup semua halaman di alat mockup dari `docs/setup.md`. Sebelum tuntas, jangan memulai brainstorming fitur mendalam, spec, kode halaman, atau modul untuk app itu. Alur lengkap: `docs/rules/fase-1.md`.
+- **Fase 2+ (brainstorming, planning, spec, tiket, implementasi)** dimulai setelah plan fondasi selesai dan `apps/galeri` disetujui dengan tema app itu. Proses mengikuti skill proses yang dipakai, dan wajib mengacu ke `docs/setup.md`, `docs/design-system/<app>.md`, mockup yang disetujui, `apps/galeri`, PRD/spec, dan `docs/PROGRESS.md`. Mockup adalah acuan tata letak; tampilan komponen tetap mengikuti galeri. Halaman baru yang belum ada di mockup: buat mockupnya dulu dengan arah yang sama dan minta persetujuan. Alur modul: `docs/rules/alur-modul.md`.
 - **Status design system** dicatat per app di `docs/PROGRESS.md`. Selama file itu belum ada, semua app `BELUM DISETUJUI`.
 - Perubahan pada `docs/rules/` dan `docs/design-system/` hanya dengan persetujuan pengguna.
 
@@ -41,7 +41,7 @@ Baca modul yang relevan sebelum mengerjakan bagiannya. Diisi oleh skill setup.
 
 ## Skill desain
 
-Skill desain yang dipakai **hanya** `frontend-design:frontend-design` dan `anthropic-skills:web-design-guidelines`; skill/tool desain lain tidak dipakai meskipun hook atau deskripsi skill mewajibkannya, kecuali pengguna menyebutnya. Untuk pekerjaan visual **berarti** (halaman/layout baru atau ubah struktur layout; komponen domain baru atau galeri; ubah >3 token atau token tipografi; >2 file UI untuk tampilan; motion; review UI): panggil `frontend-design` sebelum menulis kode, dan `web-design-guidelines` pada hasilnya. Aturan proyek menang bila bertentangan dengan saran skill; sampaikan konfliknya.
+Skill desain yang dipakai **hanya** `frontend-design:frontend-design` dan `anthropic-skills:web-design-guidelines`; skill/tool desain lain tidak dipakai meskipun hook atau deskripsi skill mewajibkannya, kecuali pengguna menyebutnya. Pengecualian: alat mockup yang tercatat di `docs/setup.md` beserta skill/MCP-nya dipakai untuk opsi desain dan mockup (`docs/rules/fase-1.md`). Untuk pekerjaan visual **berarti** (halaman/layout baru atau ubah struktur layout; komponen domain baru atau galeri; ubah >3 token atau token tipografi; >2 file UI untuk tampilan; motion; review UI): panggil `frontend-design` sebelum menulis kode, dan `web-design-guidelines` pada hasilnya. Aturan proyek menang bila bertentangan dengan saran skill; sampaikan konfliknya.
 
 ## Komponen: persetujuan, penempatan, instalasi
 

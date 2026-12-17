@@ -22,7 +22,7 @@ Dipasang bila proyek punya lebih dari satu app produk (mis. `admin` dan `public`
 
 ## Galeri multi-app
 
-- Galeri mengimpor `globals.css` dan **semua** `themes/<app>.css`, dengan pemilih app (`admin`, `public`, …) di samping pemilih terang/gelap.
+- Galeri mengimpor `globals.css` dan **semua** `themes/<app>.css`, dengan pemilih app (`admin`, `public`, …) berupa dropdown di header `sidebar-01` (lihat "Layout" di `docs/rules/galeri.md`).
 - `data-app` dipasang di `<html>` dari komponen klien (`document.documentElement.dataset.app = app`), dengan nilai awal di root layout galeri agar tidak berkedip.
 - Indeks hanya menampilkan komponen yang boleh dipakai app terpilih.
 - Halaman `domain/<app>/` mengunci pemilih ke app-nya (mis. lewat `apps/galeri/app/components/domain/<app>/layout.tsx`). Halaman `domain/shared/` ada di `apps/galeri/app/components/domain/shared/<nama>/page.tsx`.

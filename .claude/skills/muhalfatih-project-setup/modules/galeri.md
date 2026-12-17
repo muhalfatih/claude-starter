@@ -14,6 +14,13 @@ Galeri adalah katalog semua komponen di `packages/ui`: pengguna meninjau dan men
 - Tiap halaman menampilkan semua varian dan state relevan: `default`, `hover`/`focus`, `disabled`, `loading`, `error`, `kosong`.
 - Overlay (`dialog`, `popover`, `select`, `tooltip`, `dropdown-menu`, `sheet`, `toast`) tampil terbuka atau dengan pemicu yang bisa diklik.
 
+## Layout
+
+- Bingkai galeri memakai shadcn block **`sidebar-01`**, dipasang lewat CLI (`pnpm exec shadcn add sidebar-01 -c packages/ui`, `--dry-run` dulu). Komponen yang ikut terpasang (mis. `sidebar`, `breadcrumb`, `separator`, `dropdown-menu`) diajukan di daftar komponen Fase 1; halaman/layout dari block ditulis di `apps/galeri/app/`.
+- Dropdown di header sidebar (pada contoh block berisi pilihan versi) dipakai sebagai **pemilih app**: daftar semua app dari `docs/setup.md` (`public`, `admin`, …). Proyek satu app tetap menampilkan dropdown dengan satu pilihan, agar app berikutnya cukup ditambahkan ke daftarnya.
+- Isi sidebar: kelompok komponen menurut sumber dan `FUNGSI`, dengan ID di setiap item. Kolom cari bawaan block menyaring daftar komponen.
+- Pemilih terang/gelap di header area konten.
+
 ## Tema
 
 - Galeri mengimpor `globals.css` dan `themes/<app>.css`.
@@ -22,7 +29,7 @@ Galeri adalah katalog semua komponen di `packages/ui`: pengguna meninjau dan men
 
 ## Komponen galeri sendiri
 
-`apps/galeri` tidak berisi komponen *reusable* (jangan buat `apps/galeri/components`). Pemilih tema dan layout dirakit dari `packages/ui`; pemecahan privat per route boleh memakai `_components/`. Komponen `packages/ui` yang dibutuhkan galeri (mis. `toggle-group`, `sidebar`) ikut diajukan di daftar komponen Fase 1.
+`apps/galeri` tidak berisi komponen *reusable* (jangan buat `apps/galeri/components`). Pemilih tema dan layout dirakit dari `packages/ui`; pemecahan privat per route boleh memakai `_components/`. Komponen `packages/ui` yang dibutuhkan galeri (komponen `sidebar-01`, `toggle-group`, dll.) ikut diajukan di daftar komponen Fase 1.
 
 ## ID komponen
 

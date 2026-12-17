@@ -1,6 +1,6 @@
 ---
 name: muhalfatih-project-setup
-description: Setup proyek dari starter ini. Menanyakan kebutuhan (solo/tim, remote, app, stack, @reui, data sensitif), memasang modul aturan yang relevan ke docs/rules/, menyimpan jawaban di docs/setup.md, lalu membuat scaffold monorepo. Gunakan saat docs/setup.md belum ada, atau saat pengguna ingin mengubah setup (mis. solo menjadi tim, menambah app kedua, mulai memakai remote).
+description: Setup proyek dari starter ini. Menanyakan kebutuhan (solo/tim, remote, app, stack, @reui, data sensitif, alat mockup), memasang modul aturan yang relevan ke docs/rules/, menyimpan jawaban di docs/setup.md, lalu membuat scaffold monorepo. Gunakan saat docs/setup.md belum ada, atau saat pengguna ingin mengubah setup (mis. solo menjadi tim, menambah app kedua, mulai memakai remote).
 ---
 
 # Setup Proyek
@@ -27,6 +27,13 @@ Satu pertanyaan per giliran (boleh memakai tool pertanyaan dengan opsi). Sebutka
 4. **Stack:** bawaan starter adalah Next.js + shadcn (preset dari `components.json`) dalam monorepo pnpm + Turborepo. Tanyakan apakah stack itu dipakai, plus teknologi lain yang sudah pasti (mis. database, auth, deploy). Bila framework atau UI library berbeda dari bawaan, beri tahu bahwa aturan inti dirancang untuk Next.js + shadcn dan penyesuaiannya perlu diajukan dulu sebelum dilanjutkan.
 5. **`@reui`:** pakai registry `@reui` untuk variasi komponen tambahan?
 6. **Data sensitif:** ada login, hak akses, pembayaran, atau data pribadi?
+7. **Alat mockup:** di mana opsi desain dan mockup semua halaman dibuat saat Fase 1 (dipakai untuk semua app):
+   - `artifact`: Artifact Claude, halaman HTML dengan link (rekomendasi bila belum punya alat desain);
+   - `figma`: lewat MCP Figma, butuh akun Figma;
+   - `wonder`: lewat MCP Wonder, butuh akun Wonder;
+   - `pencil`: file `.pen` di repo, butuh aplikasi Pencil.
+
+   Sebutkan hanya alat yang MCP-nya tersedia di sesi ini.
 
 ## 3. Pemetaan jawaban → modul
 
@@ -63,6 +70,7 @@ Tampilkan ringkasan jawaban, daftar modul yang akan dipasang, dan file yang akan
    - Dokumen acuan: <path atau "-">
    - @reui: ya | tidak
    - Data sensitif: ya | tidak
+   - Alat mockup: artifact | figma | wonder | pencil
 
    ## Modul terpasang
    - <modul>.md
@@ -71,8 +79,8 @@ Tampilkan ringkasan jawaban, daftar modul yang akan dipasang, dan file yang akan
 3. Isi bagian "Aturan terpasang" di `CLAUDE.md`, di antara penanda `<!-- aturan-terpasang:mulai -->` dan `<!-- aturan-terpasang:selesai -->`, satu baris per modul dengan urutan tabel di bagian 3:
 
    ```markdown
-   - `docs/rules/fase-1.md`: alur Fase 1 (diskusi design system, dokumen fondasi, transisi ke Fase 2).
-   - `docs/rules/galeri.md`: galeri komponen, tema galeri, format ID dan katalog.
+   - `docs/rules/fase-1.md`: alur Fase 1 (diskusi design system, peta halaman, opsi desain & mockup, dokumen fondasi, transisi ke Fase 2).
+   - `docs/rules/galeri.md`: galeri komponen, layout `sidebar-01` + pemilih app, tema galeri, format ID dan katalog.
    - `docs/rules/eksekusi.md`: tingkatan model, menyusun bagian Eksekusi, memilih sesi, subagent.
    - `docs/rules/alur-modul.md`: papan progres, sisa pekerjaan, git, code review, Gerbang selesai (varian solo/tim).
    - `docs/rules/remote.md`: jadwal push & PR.
